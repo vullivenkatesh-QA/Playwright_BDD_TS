@@ -1,4 +1,5 @@
 import dotenv from 'dotenv';
+import { existsSync } from 'node:fs';
 import path from 'node:path';
 
 const testEnvironment = process.env.TEST_ENV ?? 'qa';
@@ -7,8 +8,10 @@ if (!['qa', 'uat'].includes(testEnvironment)) {
 }
 
 // Windows defines USERNAME for the signed-in account, so read the file value explicitly.
+const environmentPath = path.resolve(__dirname, `.env.${testEnvironment}`);
+const examplePath = path.resolve(__dirname, '.env.example');
 const envFile = dotenv.config({
-  path: path.resolve(__dirname, `.env.${testEnvironment}`),
+  path: existsSync(environmentPath) ? environmentPath : examplePath,
 });
 
 const baseUrl = process.env.BASE_URL;
