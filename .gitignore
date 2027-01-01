@@ -15,7 +15,7 @@ screenshots/*.png
 
 # VS Code
 .vscode/
-#test-results/
+#test-results123/
 # OS files
 .DS_Store
 Thumbs.db
