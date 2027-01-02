@@ -157,3 +157,64 @@ Cucumber Report
 ```
 
 Gherkin describes the behavior in `features/`. Cucumber matches each `Given`/`When`/`Then` sentence to `step-definitions/`. Step definitions use the `LoginPage` object, which performs interactions through a Playwright `Page`. A `BrowserContext` isolates each scenario's browser state. Hooks create and clean up those resources and attach screenshots on failures. The runner saves Cucumber results as JSON and formats them as HTML.
+
+## L. Install Jenkins on Windows
+
+### 1. Download Jenkins
+
+Open <https://www.jenkins.io/download/> and download the Windows installer (`.msi`) from the Windows section.
+
+Screenshot checkpoint: Jenkins official download page showing the Windows installer option.
+
+### 2. Install Jenkins
+
+1. Run the downloaded `.msi` installer.
+2. Click **Next** through the setup wizard.
+3. Keep the default installation directory and settings.
+4. Click **Install**.
+
+Screenshot checkpoint: Jenkins setup wizard during installation.
+
+### 3. Open Jenkins
+
+After installation starts, open a browser and visit:
+
+```text
+http://localhost:8080
+```
+
+Wait for Jenkins to finish starting. The first page may display "Please wait while Jenkins is getting ready to work."
+
+Screenshot checkpoint: Jenkins loading or startup screen.
+
+### 4. Get the initial administrator password
+
+Open the password file with PowerShell:
+
+```powershell
+Get-Content "C:\Program Files\Jenkins\secrets\initialAdminPassword"
+```
+
+Alternatively, open the file directly in Windows:
+
+```text
+C:\Program Files\Jenkins\secrets\initialAdminPassword
+```
+
+### 5. Unlock Jenkins
+
+On `http://localhost:8080`, paste the initial administrator password into **Administrator password**, then click **Continue**.
+
+### 6. Install plugins
+
+Choose **Install suggested plugins** and wait for plugin installation to finish.
+
+### 7. Create the administrator user
+
+Enter the first name, last name, username, password, confirm password, and email address, then create the administrator user.
+
+### 8. Confirm the Jenkins dashboard
+
+Verify that Jenkins opens the dashboard and displays "Jenkins is ready!" or "Jenkins is ready to use." Jenkins setup is complete.
+
+Screenshot checkpoint: Jenkins dashboard showing that Jenkins is ready.

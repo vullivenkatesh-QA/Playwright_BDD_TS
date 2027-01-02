@@ -3,7 +3,7 @@ import { runtimeConfig } from '../config/config';
 import { CustomWorld } from '../hooks/hooks';
 
 // Step definitions bind Gherkin language to reusable page-object actions.
-Given('I navigate to the login page', async function (this: CustomWorld) {
+Given('I am on the login page', async function (this: CustomWorld) {
   await this.getLoginPage().navigateToLoginPage();
 });
 
@@ -20,6 +20,10 @@ When('I enter invalid username and password', async function (this: CustomWorld)
 });
 
 When('I click the login button', async function (this: CustomWorld) {
+  await this.getLoginPage().clickLogin();
+});
+
+When('I submit the login form', async function (this: CustomWorld) {
   await this.getLoginPage().clickLogin();
 });
 
